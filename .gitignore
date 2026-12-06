@@ -3,3 +3,6 @@ secrets.env
 .env
 *.env
 !.env.example
+
+# Local config: no secrets by design, but kept out of the public repo in case one slips in
+setup.conf
