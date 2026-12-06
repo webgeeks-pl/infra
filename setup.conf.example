@@ -1,0 +1,23 @@
+# Copy to setup.conf and edit. No secrets in here: this file can be committed.
+
+# One Linux user per person. Each needs its public key in keys/<user>.pub
+ADMIN_USERS="michal jakub"
+
+TIMEZONE="Europe/Warsaw"
+VIKUNJA_DOMAIN="tasks.webgeeks.pl"
+N8N_DOMAIN="n8n.webgeeks.pl"
+ACME_EMAIL="kontakt@webgeeks.pl"
+
+# Pinned versions. Check the latest releases before deploying; bump here to upgrade.
+VIKUNJA_VERSION="2.8.0"
+N8N_VERSION="2.49.8"
+POSTGRES_VERSION="17"   # never bump a major version by changing this alone (needs dump + restore)
+
+# Idle-reclamation prevention (Step 0B): the full command that runs the KOTS script,
+# with an absolute path, e.g. "/opt/keep-alive/keep-alive.sh --cpu 25".
+# Leave empty to skip; the setup will remind you.
+KEEPALIVE_CMD=""
+KEEPALIVE_USER="nobody"   # change if the script needs to write files somewhere
+
+STACK_DIR="/opt/stack"
+BACKUP_CRON="30 3 * * *"  # nightly at 03:30

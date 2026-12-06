@@ -1,0 +1,28 @@
+{
+	email {$ACME_EMAIL}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+{$VIKUNJA_DOMAIN} {
+	import security_headers
+	encode zstd gzip
+	reverse_proxy vikunja:3456
+}
+
+{$N8N_DOMAIN} {
+	import security_headers
+	# Before the owner account exists, only the admin's IP gets through.
+	# Afterwards N8N_ALLOW is "0.0.0.0/0 ::/0" (everyone) and n8n's login protects it.
+	@blocked not remote_ip {$N8N_ALLOW}
+	respond @blocked "Not available yet" 403
+	reverse_proxy n8n:5678
+}
